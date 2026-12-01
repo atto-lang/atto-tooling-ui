@@ -1,11 +1,15 @@
-# atto-tooling-ui
+# Inspect saved actor traces
 
-Shared offline web components for source spans, actor timelines, graphs and diagnostics.
+Open [index.html](index.html) in a browser. The sample loads automatically. Paste an event stream, select **Load trace**, then filter by actor or event kind. A cause button focuses the earlier event, clearing the filter if needed.
 
-## First milestone
+The viewer accepts the standalone tooling-protocol v1 text format.
 
-Render a saved trace and navigate from an event to its source span.
+```text
+v1 TICK ID ACTOR KIND CAUSE
+```
 
-## Status
+Event IDs and ticks preserve all 64 bits. Causes reference earlier events in the same stream. Use `-` for no cause. Invalid input leaves an error and clears the old table.
 
-This repository currently documents the proposed scope.
+The page runs offline and keeps traces in memory. Compiler source-span navigation and shared UI packages are future work.
+
+Run the parser and filter tests with `node --test viewer.test.cjs`.
