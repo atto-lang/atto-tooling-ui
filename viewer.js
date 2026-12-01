@@ -2,6 +2,7 @@ const kinds = new Set(["send", "receive", "timer"]);
 const maxU64 = (1n << 64n) - 1n;
 
 function parseTrace(source) {
+  if (source.length > 1024 * 1024) throw new Error("Trace exceeds 1 Mi UTF-16 code units.");
   const rows = [];
   const ids = new Set();
   let lastTick = 0n;
@@ -29,6 +30,7 @@ function parseTrace(source) {
     if (cause !== null && !ids.has(cause)) {
       throw new Error(`Line ${line}: cause must reference an earlier event.`);
     }
+    if (rows.length === 5000) throw new Error("Trace exceeds 5000 events.");
     rows.push({tick: tick.toString(), id, actor, kind, cause});
     ids.add(id);
     lastTick = tick;

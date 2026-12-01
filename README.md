@@ -10,6 +10,6 @@ v1 TICK ID ACTOR KIND CAUSE
 
 Event IDs and ticks preserve all 64 bits. Causes reference earlier events in the same stream. Use `-` for no cause. Invalid input leaves an error and clears the old table.
 
-The page runs offline and keeps traces in memory. Compiler source-span navigation and shared UI packages are future work.
+The page runs offline and keeps traces in memory. Input is limited to 1 Mi UTF-16 code units and 5000 events. Compiler source-span navigation and shared UI packages are future work.
 
 Run the parser and filter tests with `node --test viewer.test.cjs`.
