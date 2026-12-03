@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atto trace viewer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Atto trace viewer</h1>
+      <p>Inspect saved actor events and follow their causal links.</p>
+    </header>
+    <section aria-label="Trace input" class="panel">
+      <form id="load">
+        <label for="source">Trace records</label>
+        <textarea id="source" rows="5" spellcheck="false">v1 1 8 publisher send -
+v1 2 9 worker receive 8
+v1 4 10 worker timer 9</textarea>
+        <button type="submit">Load trace</button>
+      </form>
+    </section>
+    <section aria-label="Trace results" class="panel">
+      <div class="toolbar">
+        <label for="filter">Filter by actor or event kind<input id="filter" type="search" autocomplete="off"></label>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Tick</th><th scope="col">ID</th><th scope="col">Actor</th><th scope="col">Event</th><th scope="col">Cause</th></tr></thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
